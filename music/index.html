@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P I V U N K O</title>
+  <meta name="description" content="Схрон демок и скелетов">
+  <meta name="theme-color" content="#0a0a0a">
+  <style>
+    /* цвета и типографика */
+    :root {
+      --bg: #0a0a0a;
+      --text: #d6d6d6;
+      --muted: #777777;
+      --accent: #b3202a;
+      --border: #262626;
+      --font: "Courier New", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* шум поверх фона */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.04;
+      background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px),
+                        radial-gradient(#ffffff 0.75px, #0a0a0a 0.75px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+
+    /* Контейнер (центрируется на компе) */
+    .wrapper {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 1. Первый экран на всю высоту */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    /* заголовок */
+    .glitch {
+      position: relative;
+      font-size: clamp(1.75rem, 8vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      user-select: none;
+      margin-bottom: 16px;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      opacity: 0;
+    }
+
+    .glitch::before {
+      color: var(--accent);
+      z-index: -1;
+      animation: glitch-anim-1 5s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      color: #5c7a7a;
+      z-index: -2;
+      animation: glitch-anim-2 5s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 91%, 100% {
+        opacity: 0;
+        transform: translate(0);
+      }
+      92% {
+        opacity: 0.9;
+        transform: translate(-3px, 1px);
+        clip-path: inset(15% 0 60% 0);
+      }
+      94% {
+        opacity: 0.9;
+        transform: translate(3px, -1px);
+        clip-path: inset(65% 0 10% 0);
+      }
+      96% {
+        opacity: 0.9;
+        transform: translate(-2px, 0);
+        clip-path: inset(35% 0 40% 0);
+      }
+      98% {
+        opacity: 0;
+        transform: translate(0);
+      }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 92%, 100% {
+        opacity: 0;
+        transform: translate(0);
+      }
+      93% {
+        opacity: 0.8;
+        transform: translate(3px, 1px);
+        clip-path: inset(50% 0 25% 0);
+      }
+      95% {
+        opacity: 0.8;
+        transform: translate(-3px, -1px);
+        clip-path: inset(10% 0 70% 0);
+      }
+      97% {
+        opacity: 0;
+        transform: translate(0);
+      }
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .tagline span {
+      color: var(--accent);
+    }
+
+    /* стили секций */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    /* блок о проекте */
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      border-left: 1px solid var(--accent);
+      padding-left: 16px;
+    }
+
+    /* список треков */
+    .tracks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .track-card {
+      border: 1px solid var(--border);
+      padding: 18px;
+      background-color: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+
+    .track-card:hover {
+      border-color: var(--accent);
+    }
+
+    /* анимация карточки при нажатии */
+    .track-card.is-twitching {
+      animation: card-twitch 0.18s steps(2, end);
+      border-color: var(--accent);
+    }
+
+    @keyframes card-twitch {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 1px); }
+      50% { transform: translate(3px, -1px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .track-header {
+      margin-bottom: 14px;
+    }
+
+    .track-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .track-genre {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .track-link {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .track-link:hover,
+    .track-link:focus-visible {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* большая кнопка канала */
+    .cta-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .channel-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 20px;
+      text-align: center;
+      border: 1px solid var(--accent);
+      background-color: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .channel-btn:hover,
+    .channel-btn:focus-visible {
+      background-color: var(--accent);
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* Подвал */
+    footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* отключение анимаций при prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .glitch::before,
+      .glitch::after,
+      .track-card.is-twitching {
+        animation: none !important;
+      }
+
+      .track-card,
+      .track-link,
+      .channel-btn {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- лёгкий шум плёнки -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <div class="wrapper">
+    <!-- экран с названием на всю высоту -->
+    <header class="hero">
+      <h1 class="glitch" data-text="P I V U N K O">P I V U N K O</h1>
+      <p class="tagline"><span>//</span> схрон демок и скелетов</p>
+    </header>
+
+    <main>
+      <!-- блок о проекте -->
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading" class="section-title">[ О проекте ]</h2>
+        <p class="about-text">
+          Пишу в разных жанрах: от хард техно до dark ambient. Это не готовые релизы, а демки и скелеты: звук сырой, зато честный. Учусь, пробую, ломаю.
+        </p>
+      </section>
+
+      <!-- список треков -->
+      <section aria-labelledby="tracks-heading">
+        <h2 id="tracks-heading" class="section-title">[ Треки ]</h2>
+        <div class="tracks-list">
+          <article class="track-card">
+            <div class="track-header">
+              <h3 class="track-title">АПАТNR</h3>
+              <p class="track-genre">хард техно, дарк джамстайл</p>
+            </div>
+            <a class="track-link" href="https://t.me/APIVUNKO/42" target="_blank" rel="noopener noreferrer">
+              Слушать в Telegram &rarr;
+            </a>
+          </article>
+
+          <article class="track-card">
+            <div class="track-header">
+              <h3 class="track-title">ПАДЕНNЕ</h3>
+              <p class="track-genre">DNB, jungle</p>
+            </div>
+            <a class="track-link" href="https://t.me/APIVUNKO/41" target="_blank" rel="noopener noreferrer">
+              Слушать в Telegram &rarr;
+            </a>
+          </article>
+
+          <article class="track-card">
+            <div class="track-header">
+              <h3 class="track-title">ЖЕСТОКОСТЬ</h3>
+              <p class="track-genre">witch house</p>
+            </div>
+            <a class="track-link" href="https://t.me/APIVUNKO/40" target="_blank" rel="noopener noreferrer">
+              Слушать в Telegram &rarr;
+            </a>
+          </article>
+
+          <article class="track-card">
+            <div class="track-header">
+              <h3 class="track-title">CПОКОNСТВNЕ</h3>
+              <p class="track-genre">dark ambient</p>
+            </div>
+            <a class="track-link" href="https://t.me/APIVUNKO/31" target="_blank" rel="noopener noreferrer">
+              Слушать в Telegram &rarr;
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- большая кнопка внизу -->
+      <div class="cta-section">
+        <a class="channel-btn" href="https://t.me/APIVUNKO" target="_blank" rel="noopener noreferrer">
+          Зайти в канал
+        </a>
+      </div>
+    </main>
+
+    <!-- подвал -->
+    <footer>
+      <p>&copy; P I V U N K O</p>
+    </footer>
+  </div>
+
+  <script>
+    // лёгкое дёргание карточки трека при клике (с учётом prefers-reduced-motion)
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      const cards = document.querySelectorAll('.track-card');
+
+      cards.forEach(function (card) {
+        const triggerTwitch = function () {
+          card.classList.remove('is-twitching');
+          void card.offsetWidth;
+          card.classList.add('is-twitching');
+        };
+
+        card.addEventListener('pointerdown', triggerTwitch);
+        card.addEventListener('animationend', function () {
+          card.classList.remove('is-twitching');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
