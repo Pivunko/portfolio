@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СЕРВИС 404 — Ремонт телефонов</title>
+  <meta name="description" content="Ремонт телефонов без лишних слов и скрытых доплат. Бесплатная диагностика за 15 минут и 90 дней гарантии.">
+  <style>
+    /* Основные переменные палитры и типографики */
+    :root {
+      --bg: #101112;
+      --surface: #151719;
+      --text: #e6e4df;
+      --muted: #85817a;
+      --line: #26282a;
+      --accent: #e8a200;
+      --accent-text: #101112;
+
+      --font-head: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+
+    /* Базовый сброс и защита от горизонтальной прокрутки */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* Видимый фокус для навигации с клавиатуры */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Контейнер: mobile-first (390px), на десктопе по центру до 960px */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Верхняя техническая плашка */
+    .top-bar {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    /* Декоративные уголки прицела для ключевых блоков */
+    .crosshair-box {
+      position: relative;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+    }
+
+    .crosshair-box::before,
+    .crosshair-box::after,
+    .crosshair-inner::before,
+    .crosshair-inner::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: var(--accent);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .crosshair-box::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .crosshair-box::after {
+      top: -1px;
+      right: -1px;
+      border-width: 2px 2px 0 0;
+    }
+
+    .crosshair-inner::before {
+      bottom: -1px;
+      left: -1px;
+      border-width: 0 0 2px 2px;
+    }
+
+    .crosshair-inner::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    /* Кнопка действия (минимум 48px по высоте, высокий контраст) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #f3ae0d;
+      border-color: #f3ae0d;
+    }
+
+    .btn-primary:active {
+      background-color: #cf9100;
+      border-color: #cf9100;
+    }
+
+    @media (max-width: 480px) {
+      .btn-primary {
+        width: 100%;
+      }
+    }
+
+    /* Общие стили секций */
+    .section {
+      padding-top: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 36px;
+        margin-bottom: 32px;
+      }
+    }
+
+    /* 1. Первый экран (Hero) */
+    .hero {
+      padding-top: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 72px;
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: 40px;
+      line-height: 1.05;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 64px;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--text);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-subtitle {
+        font-size: 20px;
+        margin-bottom: 32px;
+      }
+    }
+
+    /* Блок-терминал диагностики */
+    .terminal {
+      margin-bottom: 28px;
+      border-radius: 2px;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .terminal-status {
+      color: var(--accent);
+    }
+
+    .terminal-body {
+      padding: 16px 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      min-height: 124px;
+    }
+
+    @media (min-width: 768px) {
+      .terminal-body {
+        padding: 20px 18px;
+        font-size: 16px;
+        min-height: 144px;
+      }
+    }
+
+    .terminal-line {
+      min-height: 1.65em;
+      word-break: break-word;
+    }
+
+    .terminal-line--accent {
+      color: var(--accent);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background-color: var(--accent);
+      vertical-align: -2px;
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* 2. Прайс-лист (Диагностический отчёт) */
+    .report-box {
+      border-radius: 2px;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .report-header-badge {
+      color: var(--accent);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+    }
+
+    .price-table thead {
+      display: none;
+    }
+
+    .price-table tr {
+      display: block;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .price-table td {
+      display: block;
+    }
+
+    .cell-name {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .status-ok {
+      display: inline-block;
+      flex-shrink: 0;
+      margin-top: 2px;
+      padding: 1px 5px;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cell-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-left: 36px;
+      font-size: 14px;
+    }
+
+    .cell-time {
+      color: var(--muted);
+    }
+
+    .cell-price {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Табличный вид на экранах шире 640px */
+    @media (min-width: 640px) {
+      .price-table thead {
+        display: table-header-group;
+      }
+
+      .price-table th {
+        padding: 12px 18px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .price-table th:last-child {
+        text-align: right;
+      }
+
+      .price-table tr {
+        display: table-row;
+        padding: 0;
+      }
+
+      .price-table td {
+        display: table-cell;
+        padding: 14px 18px;
+        vertical-align: middle;
+      }
+
+      .cell-name {
+        display: table-cell;
+        margin-bottom: 0;
+      }
+
+      .cell-name-inner {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .status-ok {
+        margin-top: 0;
+      }
+
+      .cell-time {
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .cell-price {
+        text-align: right;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+    }
+
+    .report-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .report-footer {
+        padding: 14px 18px;
+      }
+    }
+
+    /* 3. Блок «Как работаем» */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .step-item {
+      padding: 20px 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .step-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .step-text {
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    /* 4. Блок «Гарантия» */
+    .warranty-box {
+      padding: 24px 20px;
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .warranty-box {
+        padding: 36px 32px;
+      }
+    }
+
+    .warranty-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .warranty-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+      }
+    }
+
+    .warranty-metric {
+      flex-shrink: 0;
+    }
+
+    .warranty-number {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 72px;
+      line-height: 0.95;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    @media (min-width: 768px) {
+      .warranty-number {
+        font-size: 96px;
+      }
+    }
+
+    .warranty-caption {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+
+    .warranty-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      max-width: 58ch;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .warranty-desc {
+        border-top: none;
+        border-left: 1px solid var(--line);
+        padding-top: 0;
+        padding-left: 36px;
+        font-size: 18px;
+      }
+    }
+
+    /* 5. Блок «Контакты» */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .contacts-grid {
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .contact-phone {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .contact-phone:hover {
+      color: var(--accent);
+    }
+
+    /* Футер */
+    .footer {
+      padding-top: 24px;
+      padding-bottom: 32px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Всплывающее уведомление для демо-кнопок Telegram */
+    .toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Плавное появление секций при прокрутке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.is-inview {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Отключение анимаций при prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .cursor {
+        animation: none;
+        display: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .toast {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя информационная плашка -->
+  <header class="top-bar">
+    Демо-проект. Сервис вымышленный
+  </header>
+
+  <main>
+    <!-- Первый экран -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <h1 id="hero-heading" class="hero-title">СЕРВИС 404</h1>
+        <p class="hero-subtitle">Ремонт телефонов. Без лишних слов и скрытых доплат.</p>
+
+        <!-- Терминал самодиагностики -->
+        <div class="terminal crosshair-box" aria-label="Пример диагностики устройства">
+          <div class="crosshair-inner">
+            <div class="terminal-header">
+              <span>ТЕРМИНАЛ ДИАГНОСТИКИ // UNIT-01</span>
+              <span class="terminal-status">АКТИВЕН</span>
+            </div>
+            <div class="terminal-body" id="terminal-output" aria-live="polite">
+              <div class="terminal-line">&gt; проверка устройства...</div>
+              <div class="terminal-line">&gt; найдено: разбит экран</div>
+              <div class="terminal-line">&gt; срок ремонта: 40 минут</div>
+              <div class="terminal-line terminal-line--accent">&gt; статус: можно чинить</div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary js-tg-btn">Записаться в Telegram</button>
+      </div>
+    </section>
+
+    <!-- Блок «Прайс» -->
+    <section class="section reveal" aria-labelledby="price-heading">
+      <div class="container">
+        <h2 id="price-heading" class="section-title">Прайс</h2>
+
+        <div class="report-box crosshair-box">
+          <div class="crosshair-inner">
+            <div class="report-header">
+              <span>ОТЧЁТ №0404</span>
+              <span class="report-header-badge">ДИАГНОСТИКА БЕСПЛАТНО</span>
+            </div>
+
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th scope="col">Неисправность</th>
+                  <th scope="col">Срок</th>
+                  <th scope="col">Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Замена экрана</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">40 мин</td>
+                  <td class="cell-price">от 2 500 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Замена аккумулятора</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">30 мин</td>
+                  <td class="cell-price">от 1 500 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Замена разъёма зарядки</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">60 мин</td>
+                  <td class="cell-price">от 1 800 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Чистка после воды</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">1-2 дня</td>
+                  <td class="cell-price">от 2 000 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Замена стекла камеры</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">20 мин</td>
+                  <td class="cell-price">от 700 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Замена динамика или микрофона</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">40 мин</td>
+                  <td class="cell-price">от 1 500 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Перепрошивка и сброс</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">1 час</td>
+                  <td class="cell-price">от 1 000 ₽</td>
+                </tr>
+                <tr>
+                  <td class="cell-name">
+                    <span class="cell-name-inner">
+                      <span class="status-ok">OK</span>
+                      <span>Диагностика</span>
+                    </span>
+                  </td>
+                  <td class="cell-time">15 мин</td>
+                  <td class="cell-price">бесплатно</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="report-footer">
+              Итоговая цена называется до начала ремонта
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок «Как работаем» -->
+    <section class="section reveal" aria-labelledby="steps-heading">
+      <div class="container">
+        <h2 id="steps-heading" class="section-title">Как работаем</h2>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <p class="step-text">Принимаем устройство</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <p class="step-text">Диагностика за 15 минут</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <p class="step-text">Называем цену и срок</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">04</span>
+            <p class="step-text">Чиним и даём гарантию</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок «Гарантия» -->
+    <section class="section reveal" aria-labelledby="warranty-heading">
+      <div class="container">
+        <h2 id="warranty-heading" class="section-title">Гарантия</h2>
+
+        <div class="warranty-box crosshair-box">
+          <div class="crosshair-inner warranty-layout">
+            <div class="warranty-metric">
+              <span class="warranty-number">90</span>
+              <span class="warranty-caption">дней гарантии на каждый ремонт</span>
+            </div>
+            <p class="warranty-desc">
+              Проверяем работу всех узлов до выдачи и фиксируем условия в квитанции. Если за три месяца проявится дефект детали или сборки, устраним его за свой счёт без очереди.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок «Контакты» -->
+    <section class="section reveal" aria-labelledby="contacts-heading">
+      <div class="container">
+        <h2 id="contacts-heading" class="section-title">Контакты</h2>
+
+        <div class="contacts-grid">
+          <div class="contact-list">
+            <div>
+              <span class="contact-label">Адрес</span>
+              <p class="contact-value">г. Город, ул. Примерная, 1</p>
+            </div>
+            <div>
+              <span class="contact-label">Часы работы</span>
+              <p class="contact-value">Ежедневно 10:00-20:00</p>
+            </div>
+            <div>
+              <span class="contact-label">Телефон</span>
+              <a href="tel:+79999999999" class="contact-phone">+79999999999</a>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-primary js-tg-btn">Записаться в Telegram</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container">
+      © СЕРВИС 404. Демо-проект
+    </div>
+  </footer>
+
+  <!-- Всплывающее сообщение при клике на Telegram -->
+  <div id="demo-toast" class="toast" role="status" aria-live="polite">
+    Это демо-сайт. Здесь была бы ссылка на Telegram
+  </div>
+
+  <script>
+    (function () {
+      // Проверка настройки уменьшения движения в системе
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Адаптация мобильных строк таблицы (объединение срока и цены под названием на узких экранах)
+      function formatMobilePriceRows() {
+        var isMobile = window.innerWidth < 640;
+        var rows = document.querySelectorAll('.price-table tbody tr');
+
+        rows.forEach(function (row) {
+          var existingMeta = row.querySelector('.cell-meta-row');
+          var timeCell = row.querySelector('.cell-time');
+          var priceCell = row.querySelector('.cell-price');
+
+          if (isMobile) {
+            if (!existingMeta && timeCell && priceCell) {
+              var meta = document.createElement('div');
+              meta.className = 'cell-meta-row';
+              meta.innerHTML =
+                '<span class="cell-time">' + timeCell.textContent + '</span>' +
+                '<span class="cell-price">' + priceCell.textContent + '</span>';
+              row.appendChild(meta);
+              timeCell.style.display = 'none';
+              priceCell.style.display = 'none';
+            }
+          } else {
+            if (existingMeta) {
+              existingMeta.remove();
+            }
+            if (timeCell) timeCell.style.display = '';
+            if (priceCell) priceCell.style.display = '';
+          }
+        });
+      }
+
+      formatMobilePriceRows();
+      window.addEventListener('resize', formatMobilePriceRows);
+
+      // 2. Поочерёдная печать строк в терминале диагностики
+      var terminalOutput = document.getElementById('terminal-output');
+      var terminalLines = [
+        { text: '> проверка устройства...', accent: false },
+        { text: '> найдено: разбит экран', accent: false },
+        { text: '> срок ремонта: 40 минут', accent: false },
+        { text: '> статус: можно чинить', accent: true }
+      ];
+
+      if (terminalOutput && !prefersReducedMotion) {
+        var lineIndex = 0;
+        var charIndex = 0;
+        var currentLineEl = null;
+        var cursorEl = document.createElement('span');
+        cursorEl.className = 'cursor';
+        cursorEl.setAttribute('aria-hidden', 'true');
+
+        function resetTerminal() {
+          terminalOutput.innerHTML = '';
+          lineIndex = 0;
+          charIndex = 0;
+          nextLine();
+        }
+
+        function nextLine() {
+          if (lineIndex >= terminalLines.length) {
+            // Пауза после завершения цикла перед повтором
+            setTimeout(resetTerminal, 2600);
+            return;
+          }
+
+          var lineData = terminalLines[lineIndex];
+          currentLineEl = document.createElement('div');
+          currentLineEl.className = 'terminal-line' + (lineData.accent ? ' terminal-line--accent' : '');
+          terminalOutput.appendChild(currentLineEl);
+          currentLineEl.appendChild(cursorEl);
+          charIndex = 0;
+          typeChar();
+        }
+
+        function typeChar() {
+          var fullText = terminalLines[lineIndex].text;
+          if (charIndex < fullText.length) {
+            currentLineEl.textContent = fullText.slice(0, charIndex + 1);
+            currentLineEl.appendChild(cursorEl);
+            charIndex++;
+            setTimeout(typeChar, 36);
+          } else {
+            lineIndex++;
+            // Пауза между строками
+            setTimeout(nextLine, 420);
+          }
+        }
+
+        resetTerminal();
+      }
+
+      // 3. Плавное появление блоков при прокрутке
+      var revealElements = document.querySelectorAll('.reveal');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-inview');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12
+        });
+
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('is-inview');
+        });
+      }
+
+      // 4. Всплывающее уведомление при нажатии на кнопки Telegram
+      var toast = document.getElementById('demo-toast');
+      var tgButtons = document.querySelectorAll('.js-tg-btn');
+      var toastTimer = null;
+
+      function showToast() {
+        if (!toast) return;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      tgButtons.forEach(function (btn) {
+        btn.addEventListener('click', showToast);
+      });
+    })();
+  </script>
+</body>
+</html>
